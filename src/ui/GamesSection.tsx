@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { stringify } from 'yaml';
 import {
   createGame,
   deleteGame,
@@ -9,6 +10,7 @@ import {
   appBase,
   authMe,
   gameLink,
+  gameScenario,
   listGames,
   pointsSpent,
   updateGame,
@@ -192,6 +194,25 @@ function GameDetail({ game: g, demo, speed, act, onEdit }: { game: Game; demo: b
         </tbody>
       </table>
       {(g.status === 'open' || g.status === 'closed') && <BotsRow game={g} act={act} />}
+      <p className="row">
+        <button
+          className="btn"
+          title="El escenario tal y como se lanzaría ahora: el tuyo más un agente por jugador"
+          onClick={() =>
+            act(async () => {
+              let data: Record<string, unknown>;
+              try {
+                data = await gameScenario(g.id);
+              } catch (e) {
+                throw new Error(/^(404|Not Found)/.test((e as Error).message) ? 'Este Simcore aún no sabe exportar la partida: actualízalo.' : (e as Error).message);
+              }
+              downloadYaml(data, g.title);
+            })
+          }
+        >
+          ⤓ YAML con los jugadores
+        </button>
+      </p>
       {g.status === 'intermission' && (
         <div className="day-pause">
           🌙 Fin de la jornada: cada jugador está leyendo su parte y puede cambiar sus órdenes.
@@ -418,4 +439,14 @@ function GameForm({ game, scenarios, onSave, onCancel }: { game: Partial<Game>; 
       </div>
     </form>
   );
+}
+
+/** Saves the game's scenario (with the players' agents) as a .yaml file. */
+function downloadYaml(data: Record<string, unknown>, title: string): void {
+  const blob = new Blob([stringify(data)], { type: 'text/yaml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${(title || 'partida').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')}.yaml`;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }

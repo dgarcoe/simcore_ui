@@ -137,6 +137,9 @@ export const authMe = () => call<{ required: boolean; dm: boolean }>('/api/auth/
 export const login = (password: string) => call<{ dm: boolean }>('/api/auth/login', { method: 'POST' }, { password });
 export const logout = () => call<{ dm: boolean }>('/api/auth/logout', { method: 'POST' }, {});
 
+/** The scenario as it would be launched now: the DM's plus one agent per player. */
+export const gameScenario = (id: string) => call<Record<string, unknown>>(`/api/games/${encodeURIComponent(id)}/scenario`);
+
 export const listGames = async () => (await call<{ games: Game[] }>('/api/games')).games;
 export const createGame = (payload: Partial<Game>) => call<Game>('/api/games', { method: 'POST' }, payload);
 export const updateGame = (id: string, payload: Partial<Game>) => call<Game>(`/api/games/${id}`, { method: 'PUT' }, payload);
