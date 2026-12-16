@@ -14,7 +14,7 @@ services:
       dockerfile: docker/simcore.Dockerfile
       args:
         SIMCORE_REPO: ${SIMCORE_REPO:-https://github.com/dgarcoe/simcore}
-        SIMCORE_REF: ${SIMCORE_REF:-db7c53da3cd3a0416dd5fabd42b9f8d5a85e7674}
+        SIMCORE_REF: ${SIMCORE_REF:-4c051fd14b8ed439779ce6a55911f4f78d83980b}
     env_file:
       - path: .env
         required: false

@@ -3,7 +3,7 @@
 FROM python:3.12-slim
 
 ARG SIMCORE_REPO=https://github.com/dgarcoe/simcore
-ARG SIMCORE_REF=db7c53da3cd3a0416dd5fabd42b9f8d5a85e7674
+ARG SIMCORE_REF=4c051fd14b8ed439779ce6a55911f4f78d83980b
 ENV SIMCORE_REPO=$SIMCORE_REPO SIMCORE_REF=$SIMCORE_REF
 
 # Fetch the source tarball for the pinned ref (no git needed in the image).
