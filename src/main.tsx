@@ -52,6 +52,11 @@ void fontsReady().then(async () => {
     }
   };
   if (!play) void openLink();
+  // Recording a summary video (scripts/video): the recorder drives the replay from outside.
+  if (!play && new URLSearchParams(location.search).has('video')) {
+    const [{ useSim }, sources, { bus }] = await Promise.all([import('./store/simStore'), import('./store/sources'), import('./store/bus')]);
+    (window as unknown as { __video: unknown }).__video = { useSim, seekReplay: sources.seekReplay, control: sources.control, bus };
+  }
   // Switching between a game link and the DM's screen needs a fresh start.
   window.addEventListener('hashchange', () => {
     if (!!parsePlayLink(location) !== !!play) location.reload();
